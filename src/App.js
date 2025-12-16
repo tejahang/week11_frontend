@@ -1,25 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import logo from "./logo.svg";
+import "./App.css";
+import React, { Component } from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import Book_Form from "./component/AddBook";
+import Book_UpDateForm from "./component/BookUpdate";
+
+import FncDisplayBooks from "./component/DsplyBk_fnCompt";
+import DeleteBook from "./component/DeleteBook";
+
+export default class App extends Component {
+  render() {
+    return (
+      <Router>
+        <div className="container">
+          <center>
+            <h2> On- Line Book Library using React </h2>{" "}
+          </center>
+          <br />
+          <nav className="navbar navbar-expand-lg navbar-light bg-success">
+            <Link to="/" className="navbarbrand">
+              <h4>Add a Book</h4>
+            </Link>
+            <Link to="/DisplayBooksF1" className="navbar-brand">
+              <h4>Display All books</h4>
+            </Link>
+          </nav>
+          <br />
+          <Routes>
+            <Route path="/" element={<Book_Form />} />
+            <Route path="/edit/:id" element={<Book_UpDateForm />} />
+            <Route path="/Delete/:id" element={<DeleteBook />} />
+            <Route path="/DisplayBooksF1" element={<FncDisplayBooks />} />
+          </Routes>
+        </div>
+      </Router>
+    );
+  }
 }
-
-export default App;
